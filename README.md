@@ -1,3 +1,37 @@
+11/30
+
+11/29(S)
+
+11/28(S)
+- 閱讀[Docker Compose 是什麼？為什麼許多專案都選擇使用？](https://app.notion.com/p/explainthisio/Docker-Compose-3f22d1d1de188044995cc9eed3a2f323)
+  - docker compose 是 container 的設定檔，概念就像package.json的script。讓開發者只要簡單`docker compose`，而不必關注細節
+   - 具體來說 compose.yaml 內定義了 docker 指令要搭配甚麼 flag、container啟動之間的相依性、前後端連接要用哪個 port 這些繁瑣但又常見的細節，除了幫開發者省去下指令麻煩，也能幫助團隊新成員迅速建立起環境
+  - [awesome-compose](https://github.com/docker/awesome-compose) 內有許多 compose.yaml 可以參考
+- compose.yaml 的 top-level 有幾個主要區塊。必定會有的是 services
+  - services 代表 application service。不過 docker compose 的架構下，一個 service 可以拆成多個 container
+  
+  - networks 用於叫 Docker 建立內部網路。建立網路是為了隔離，讓每個 container 只能存取到他需要的東西，而不給予過多的權限、避免一個 contaier 被入侵後波及其他 container
+    - 沒有寫的話，Docker 會自動建立叫`<專案名>_default`的網路。service 沒寫 networks 時，會接到此 default 網路
+
+  - volumes 用於宣告這個專案有哪些 named volume，並叫 Docker 建 volume，但若已有該名稱的 volume 存在，則不新建 [🔖](https://github.com/tempura327/learning-diary/blob/master/2025/README.md#29)
+    
+  - secrets 用於把密碼放在檔案裡交給 container，不寫進環境變數。好處是避免被印在 log、被錯誤監測工具紀錄導致洩漏
+  - 以 [react-express-mongodb](https://github.com/docker/awesome-compose/blob/master/react-express-mongodb/compose.yaml) 為例解釋
+      <details>
+		  <summary></summary>
+          <img width="612" height="958" alt="螢幕擷取畫面 2026-11-23 174559 - 複製" src="https://github.com/user-attachments/assets/c4f65a0d-df1b-4c53-a67e-1bdc36120065" />
+    </details>
+
+11/27
+
+11/26
+
+11/25
+
+11/24
+
+11/23
+
 11/22(S)
 
 11/21(S)
