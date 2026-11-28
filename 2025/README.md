@@ -2571,7 +2571,7 @@ A is the better investment choice because of their higher free cash flow, which 
     docker container run <image name>
     ```
 
-2/9(S)
+### 2/9(S)
 - 初步了解Docker [📗](https://www.youtube.com/watch?v=ZKdlglAxr7g)
   - Docker是一種實現容器化的工具，用於解決本地、遠端環境不一致的問題。K8S是另一個目前主流的容器化工具
     - 當提到 docker 時，有幾個核心概念 容器(container)、容器化(containerized)、映像檔(image)、資料卷(volume)
