@@ -2798,9 +2798,23 @@ A is the better investment choice because of their higher free cash flow, which 
   - composition event 是指 compositionstart 、 compositionend ，以及 compositionupdate 
 
 1/11(S)
-- 了解HTTP cache機制 [📗](https://web.dev/articles/http-cache?hl=zh-tw)
- - 瀏覽器送出的所有 HTTP request會先轉送至瀏覽器快取，檢查是否有可用的有效快取。如果比對結果相符，系統就會用瀏覽器快取中當response，進而提高載入速度
-  - HTTP 快取的行為是由request header和response header的組合一起控管
+- 閱讀 [使用 HTTP 快取，避免不必要的網路要求](https://web.dev/articles/http-cache?hl=zh-tw)
+  - 瀏覽器的所有 request 會先轉送至瀏覽器快取，檢查是否有可用的有效快取。如果比對相符，系統就會用瀏覽器快取中當response，進而提高載入速度
+  - HTTP 快取的行為是由前端(request header)和後端(response header)一起控管
+- 閱讀 [請解釋 HTTP 快取 (caching) 機制](https://app.notion.com/p/explainthisio/HTTP-caching-64b6a8aaee374caa9ab9ac8bc7c6e176)
+  - request header 和 response header 都可以放 [cache-control](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Cache-Control)，但是用途不同
+      - 放 request header 只影響這一次請求。只影響瀏覽器 cache
+      - 放 response header 影響持續生效。影響瀏覽器、CDN cache
+  - cache-control
+	| 比較項目 | Request header | Response header |
+	| --- | --- | --- |
+	| `no-cache` | 先問後端有無新內容，再決定是否用瀏覽器 cache， | 每次請求時都要問server，重新驗證有沒有更新 (revalidate)，沒新的就用 cache |
+	| `no-store` | 很少用。代表本次不要用瀏覽器 cache，response 也不要存入 cache | 每次都不要把 response cache |
+	| `max-age` | 實務上不會用到 | 設定多久後 cache 過期，過期後就跟 server 拿 |
+ - response header 帶 ETag + request header 帶 If-None-Match
+   1. 如果後端的資料有變動，則 ETag 會改變。之後瀏覽器在請求時，會在 request header 帶上 If-None-Match，值會是之前收到的 ETag
+   2. 後端收到 request，並去查看 If-None_match 的值跟現在的 ETag 是不是一樣的
+   3. 如果是一樣的，就代表後端的資料沒變，故回 304 Not Modified 給前端，瀏覽器收到 304 後，就知道資料沒變，可以繼續用瀏覽器 cache。而如果後端比較了 ETag 發現改變，那就不是回傳 304，而是回傳一包新的資料
 
 
 1/10
