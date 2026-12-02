@@ -1,3 +1,24 @@
+12/6(S)
+
+12/5(S)
+
+12/4
+
+12/3
+
+12/2
+- 閱讀[MCP Is Dead Simple. And That's Exactly the Problem](https://dev.to/sylwia-lask/mcp-is-dead-simple-and-thats-exactly-the-problem-5811)
+  - MCP（Model Context Protocol）是通訊協定。它定義了一套標準 interface，讓 AI clients 能探索可用工具、讀取工具說明與所需參數，並進而呼叫這些工具
+  - MCP 的優點是當多個客戶端都需要同功能時，不必為每個客戶端撰寫客製化的整合程式，只需建立一個 MCP Server 並將其公開，接著設定各個客戶端連線至該 server 即可
+  - 一個 MCP server 可以有多個 MCP 工具。用 JS 或 TS 寫的 MCP server，有以下幾種方法可註冊工具給MCP sever
+    1. 官方 SDK 的高階 McpServer.registerTool()。見 [code-review-agent](https://github.com/sylwia-lask/code-review-agent/blob/feat/steve-mcp-hr/hr-server/hr-server.ts#L33)
+	2. 官方 SDK 的低階 Server.setRequestHandler()，自己處理 tools/list 和 	tools/call。見 [Playwright MCP server](https://github.com/microsoft/playwright/blob/6160f8f2f0c64f7c680f8dc8755ce64b3f0b80e9/packages/playwright-core/src/tools/utils/mcp/server.ts#L74)
+	3. 不用 SDK，自己實作 JSON-RPC 的 tools/list 和 tools/call
+  - 呼叫流程
+    <img width="992" height="1172" alt="how to call mcp" src="https://github.com/user-attachments/assets/341b4286-4348-4467-ad96-4ce6467837dd" />
+
+12/1
+
 11/30
 
 11/29(S)
