@@ -5,6 +5,11 @@
 12/4
 
 12/3
+- 讀 [Extend Claude with skills](https://code.claude.com/docs/en/skills) 了解 custom command
+  - skill 跟 command 都是給 AI 的說明書，都可以在 GUI 上透過 `/` 呼叫。但是 command 可以避免 AI 自動使用
+  - command 必須放在專案根目錄的 .claude/commands。不可以放 .agents/commands，也不可以放 monorepo 的 workspace 下的 .agents/commands。放那些位置不會被讀取到
+  - command 可以拆階層，以下圖來說有`/test`、`/frontend:state`、`/frontend:component` 3 個 command
+    <img width="496" height="198" alt="custom command" src="https://github.com/user-attachments/assets/efc46b7e-be6a-4718-8edf-449a6eb2c35a" />
 
 12/2
 - 閱讀[MCP Is Dead Simple. And That's Exactly the Problem](https://dev.to/sylwia-lask/mcp-is-dead-simple-and-thats-exactly-the-problem-5811)
